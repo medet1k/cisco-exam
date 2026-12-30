@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cisco CCNA 200-301 — Тренажёр экзамена</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="btn-home-logo" type="button" title="На главную">
+        <span class="brand-badge">CCNA</span>
+        <span class="brand-text">
+          <strong>Cisco 200-301</strong>
+          <small>Тренажёр экзамена</small>
+        </span>
+      </button>
+
+      <div class="topbar-center" id="topbar-session-info"></div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-ghost btn-sm hidden" id="btn-back-home" type="button">
+          ← На главную
+        </button>
+        <button class="btn btn-icon" id="btn-theme" type="button" title="Переключить тему">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== HOME / CONFIG VIEW ==================== -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <div>
+          <h1>Подготовка к экзамену Cisco CCNA 200-301</h1>
+          <p class="subtitle" id="hero-subtitle">
+            Загрузка базы вопросов…
+          </p>
+        </div>
+        <div class="hero-stats" id="hero-stats"></div>
+      </div>
+
+      <div id="resume-banner" class="resume-banner hidden">
+        <div class="resume-info">
+          <strong>Есть незавершённый пробник</strong>
+          <span id="resume-meta"></span>
+        </div>
+        <div class="resume-actions">
+          <button class="btn btn-primary" id="btn-resume-exam" type="button">Продолжить</button>
+          <button class="btn btn-ghost btn-sm" id="btn-discard-exam" type="button">Сбросить</button>
+        </div>
+      </div>
+
+      <!-- Mode Selector -->
+      <div class="card">
+        <h2 class="section-title">1. Выберите режим</h2>
+        <div class="mode-grid">
+          <button class="mode-card active" data-mode="exam" type="button">
+            <div class="mode-icon">📝</div>
+            <div class="mode-body">
+              <div class="mode-head">
+                <strong>Режим экзамена (Пробник)</strong>
+                <span class="pill pill-blue">Проверка в конце</span>
+              </div>
+              <p>Ответы скрыты во время прохождения. После завершения — итоговый балл, подробный разбор всех ошибок и возможность сразу пересдать только ошибки.</p>
+            </div>
+          </button>
+
+          <button class="mode-card" data-mode="study" type="button">
+            <div class="mode-icon">💡</div>
+            <div class="mode-body">
+              <div class="mode-head">
+                <strong>Режим обучения (Ответы сразу)</strong>
+                <span class="pill pill-green">Ответ показан изначально</span>
+              </div>
+              <p>На каждом вопросе сразу подсвечен правильный ответ, показаны голоса сообщества и эталонные решения для Drag &amp; Drop / Simulation. Можно листать карточками или списком.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pool & Settings -->
+      <div class="card">
+        <h2 class="section-title">2. Пул вопросов и фильтры</h2>
+
+        <div class="pool-pills" id="pool-pills"></div>
+
+        <div class="filters-grid">
+          <div class="field">
+            <label for="input-range-from">Диапазон номеров вопросов</label>
+            <div class="range-row">
+              <input type="number" id="input-range-from" min="1" max="1395" value="1" />
+              <span class="muted">—</span>
+              <input type="number" id="input-range-to" min="1" max="1395" value="1395" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="input-keyword">Фильтр по ключевому слову (необязательно)</label>
+            <input type="text" id="input-keyword" placeholder="Например: OSPF, VLAN, IPv6, STP, NAT, ACL…" />
+          </div>
+
+          <div class="field">
+            <label>Количество вопросов</label>
+            <div class="count-pills" id="count-pills">
+              <button type="button" class="chip" data-count="20">20</button>
+              <button type="button" class="chip active" data-count="50">50</button>
+              <button type="button" class="chip" data-count="100">100</button>
+              <button type="button" class="chip" data-count="all">Все</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exam-only options -->
+        <div id="exam-options-panel" class="options-panel">
+          <div class="options-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="chk-shuffle-q" checked />
+              <span>Перемешивать вопросы</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="chk-shuffle-opt" />
+              <span>Перемешивать варианты (A/B/C/D)</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="chk-instant-check" />
+              <span>Мгновенная проверка после каждого вопроса</span>
+            </label>
+          </div>
+          <div class="timer-row">
+            <span class="field-label-inline">Таймер:</span>
+            <div class="count-pills" id="timer-pills">
+              <button type="button" class="chip active" data-timer="0">Без таймера</button>
+              <button type="button" class="chip" data-timer="30">30 мин</button>
+              <button type="button" class="chip" data-timer="60">60 мин</button>
+              <button type="button" class="chip" data-timer="120">120 мин (CCNA)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Study-only options -->
+        <div id="study-options-panel" class="options-panel hidden">
+          <div class="options-row">
+            <span class="field-label-inline">Отображение:</span>
+            <div class="count-pills" id="study-layout-pills">
+              <button type="button" class="chip active" data-layout="card">По одному вопросу</button>
+              <button type="button" class="chip" data-layout="list">Списком (лента)</button>
+            </div>
+            <label class="checkbox-label" style="margin-left:auto">
+              <input type="checkbox" id="chk-study-shuffle" />
+              <span>В случайном порядке</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="start-bar">
+          <div class="match-summary" id="match-summary"></div>
+          <button class="btn btn-primary btn-lg" id="btn-start" type="button">
+            Начать пробник →
+          </button>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div class="card" id="history-card">
+        <div class="card-head-row">
+          <h2 class="section-title" style="margin:0">История попыток</h2>
+          <div class="history-tools">
+            <button class="btn btn-ghost btn-sm hidden" id="btn-clear-mistakes" type="button">Очистить банк ошибок</button>
+            <button class="btn btn-ghost btn-sm hidden" id="btn-clear-history" type="button">Очистить историю</button>
+          </div>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== EXAM VIEW ==================== -->
+    <section id="view-exam" class="view hidden">
+      <div class="exam-layout">
+        <div class="exam-main">
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="exam-progress-fill"></div>
+          </div>
+
+          <div class="question-card" id="exam-question-card"></div>
+
+          <div class="exam-footer">
+            <div class="exam-footer-left">
+              <button class="btn btn-secondary" id="btn-exam-prev" type="button">← Назад</button>
+              <button class="btn btn-secondary hidden" id="btn-exam-check" type="button">Проверить ответ</button>
+              <button class="btn btn-primary" id="btn-exam-next" type="button">Далее →</button>
+            </div>
+            <div class="exam-footer-right">
+              <button class="btn btn-ghost btn-sm" id="btn-toggle-nav" type="button">Карта вопросов</button>
+              <button class="btn btn-danger" id="btn-exam-finish" type="button">Завершить тест</button>
+            </div>
+          </div>
+
+          <div class="kbd-hint">
+            Клавиши: <kbd>1</kbd>–<kbd>6</kbd> или <kbd>A</kbd>–<kbd>F</kbd> выбор варианта · <kbd>←</kbd> <kbd>→</kbd> переключение · <kbd>Enter</kbd> далее
+          </div>
+        </div>
+
+        <aside class="exam-sidebar" id="exam-sidebar">
+          <div class="sidebar-card">
+            <div class="sidebar-head">
+              <strong>Навигатор вопросов</strong>
+              <span class="muted" id="nav-answered-count"></span>
+            </div>
+            <div class="nav-grid" id="exam-nav-grid"></div>
+            <div class="nav-legend">
+              <span><i class="dot dot-answered"></i> Отвечен</span>
+              <span><i class="dot dot-flagged"></i> Отмечен</span>
+              <span><i class="dot dot-empty"></i> Нет ответа</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== STUDY VIEW ==================== -->
+    <section id="view-study" class="view hidden">
+      <div class="study-toolbar card">
+        <div class="study-toolbar-row">
+          <div class="study-search-wrap">
+            <input type="text" id="study-search" placeholder="Поиск по тексту или #номеру (напр. #42 или OSPF)…" />
+          </div>
+          <div class="count-pills" id="study-view-switch">
+            <button type="button" class="chip active" data-layout="card">Карточка</button>
+            <button type="button" class="chip" data-layout="list">Список</button>
+          </div>
+          <label class="checkbox-label">
+            <input type="checkbox" id="chk-study-reveal" checked />
+            <span>Показывать правильный ответ сразу</span>
+          </label>
+        </div>
+        <div class="study-meta-row">
+          <span id="study-counter" class="muted"></span>
+          <div class="study-jump">
+            <label for="study-jump-input" class="muted">Перейти к №</label>
+            <input type="number" id="study-jump-input" min="1" placeholder="1" />
+            <button class="btn btn-secondary btn-sm" id="btn-study-jump" type="button">Перейти</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="study-content"></div>
+
+      <div class="study-pager" id="study-pager"></div>
+    </section>
+
+    <!-- ==================== RESULTS / MISTAKES REVIEW VIEW ==================== -->
+    <section id="view-results" class="view hidden">
+      <div class="results-hero card" id="results-hero"></div>
+
+      <div class="review-controls card">
+        <div class="review-tabs" id="review-tabs"></div>
+        <div class="review-actions" id="review-actions"></div>
+      </div>
+
+      <div id="review-list" class="review-list"></div>
+    </section>
+  </main>
+
+  <!-- ==================== IMAGE LIGHTBOX ==================== -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Увеличение изображения">
+    <div class="lightbox-bar">
+      <span id="lightbox-caption"></span>
+      <div class="lightbox-controls">
+        <button class="btn btn-secondary btn-sm" id="btn-zoom-out" type="button">−</button>
+        <span id="zoom-label">100%</span>
+        <button class="btn btn-secondary btn-sm" id="btn-zoom-in" type="button">+</button>
+        <button class="btn btn-secondary btn-sm" id="btn-zoom-reset" type="button">100%</button>
+        <button class="btn btn-danger btn-sm" id="btn-lightbox-close" type="button">Закрыть (Esc)</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <img id="lightbox-img" src="" alt="Иллюстрация к вопросу" />
+    </div>
+  </div>
+
+  <!-- Embedded question pool (works both via file:// and HTTP) -->
+  <script src="data/questions.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
